@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "../include_bonus/pipex_bonus.h"
 
 void	free2d(char **arr)
 {

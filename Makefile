@@ -4,7 +4,7 @@ NAME = pipex
 INCLUDES = include/
 BONUSINCLUDE = include_bonus/
 SOURCESFOLDER = source
-BONUSFOLDER = source_bonus
+BONUSFOLDER = sourcebonus
 SOURCES = error_handler.c \
 		ft_calloc.c \
 		ft_split.c \
@@ -13,7 +13,14 @@ SOURCES = error_handler.c \
 		pipex.c \
 		strcat.c
 
-BONUSSOURCES = rien
+BONUSSOURCES = error_handler_bonus.c \
+			ft_calloc_bonus.c \
+			ft_split_bonus.c \
+			ft_strncmp_bonus.c \
+			getcmd_bonus.c \
+			pipex_bonus.c \
+			strcat_bonus.c
+
 SRCS = $(addprefix $(SOURCESFOLDER)/, $(SOURCES))
 BONUS = $(addprefix $(BONUSFOLDER)/, $(BONUSSOURCES))
 
@@ -52,19 +59,20 @@ bonus: fclean $(BONUSOBJS)
 	@echo ""
 	@echo "\033[94m╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗\033[0m"
 	@echo "\033[94m║                                                                                                                ║\033[0m"
-	@echo "\033[94m║             #####     #####           #         #####    #     #    #####                                      ║\033[0m"
-	@echo "\033[94m║            #     #   #     #          #        #     #   ##    #   #                                           ║\033[0m"
-	@echo "\033[94m║             #        #     #          #        #     #   # #   #   #                                           ║\033[0m"
-	@echo "\033[94m║              ###     #     #          #        #     #   #  #  #   #   ###             By: Malebrun            ║\033[0m"
-	@echo "\033[94m║                 #    #     #          #        #     #   #   # #   #     #                                     ║\033[0m"
-	@echo "\033[94m║            #     #   #     #          #        #     #   #    ##   #     #                 with bonus          ║\033[0m"
-	@echo "\033[94m║             #####     #####           ######    #####    #     #    #####                                      ║\033[0m"
+	@echo "\033[94m║                                   ####    #   ####    #####   #     #                                          ║\033[0m"
+	@echo "\033[94m║                                   #   #       #   #   #        #   #                                           ║\033[0m"
+	@echo "\033[94m║                                   #   #   #   #   #   #         # #                                            ║\033[0m"
+	@echo "\033[94m║                                   ####    #   ####    #####      #                     By: Malebrun            ║\033[0m"
+	@echo "\033[94m║                                   #       #   #       #         # #                                            ║\033[0m"
+	@echo "\033[94m║                                   #       #   #       #        #   #                        with bonus         ║\033[0m"
+	@echo "\033[94m║                                   #       #   #       #####   #     #                                          ║\033[0m"
 	@echo "\033[94m║                                                                                                                ║\033[0m"
 	@echo "\033[94m╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝\033[0m"
 	@echo ""
+	@
 	@echo "Compiling bonus..."
 	@$(CC) $(CFLAGS) $(BONUSOBJS) -I$(BONUSINCLUDE)  -o $(NAME) > /dev/null 2>&1
-	@echo "\033[92m[so_long with bonuses is ready !!]\033[0m"
+	@echo "\033[92m[pipex with bonuses is ready !!]\033[0m"
 	@echo ""
 	@echo "\033[92m[have fun]\033[0m"
 

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "../include_bonus/pipex_bonus.h"
 
 static char	*get_path(char **env)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "../include_bonus/pipex_bonus.h"
 
 static void	ft_bzero(void *s, size_t n)
 {

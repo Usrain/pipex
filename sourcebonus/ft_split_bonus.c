@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "../include_bonus/pipex_bonus.h"
 
 static int	ft_count_words(char const *s, char c)
 {

@@ -1,48 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   strcat.c                                           :+:      :+:    :+:   */
+/*   error_handler.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: malebrun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/11 16:23:19 by malebrun          #+#    #+#             */
-/*   Updated: 2025/12/11 18:45:54 by malebrun         ###   ########.fr       */
+/*   Created: 2025/12/11 17:54:12 by malebrun          #+#    #+#             */
+/*   Updated: 2025/12/11 18:08:04 by malebrun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "../include_bonus/pipex_bonus.h"
 
-static int	len(char *str)
+void	print_error(char *s1, char *s2)
 {
 	int	i;
 
 	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
-char	*ft_strcat(char *s1, char *s2)
-{
-	char	*result;
-	int		i;
-	int		j;
-
-	result = malloc((len(s1) + len(s2) + 1) * sizeof(char));
-	if (!result)
-		return (NULL);
+	if (s1)
+	{
+		while (s1[i])
+		{
+			write(2, &s1[i], 1);
+			i++;
+		}
+	}
 	i = 0;
-	j = 0;
-	while (s1[i])
+	if (s2)
 	{
-		result[i] = s1[i];
-		i++;
+		while (s2[i])
+		{
+			write(2, &s2[i], 1);
+			i++;
+		}
 	}
-	while (s2[j])
-	{
-		result[i + j] = s2[j];
-		j++;
-	}
-	result[i + j] = '\0';
-	return (result);
+	write(2, "\n", 1);
 }
